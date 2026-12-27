@@ -10,6 +10,8 @@
 
 讀出 TWQR 個人轉帳收款碼裡的銀行代碼和帳號,重新產生一張不帶效期的 QR Code。
 
+![操作流程:會過期的收款碼,選截圖或掃描後,換成不會過期的收款碼](docs/twqr.png)
+
 - 可以選截圖、用相機掃描,或直接輸入帳號
 - 可以加上顯示名稱、固定金額和中間的圖片
 - 不支援店家購物碼、繳費碼和付款碼
@@ -18,7 +20,7 @@
 
 ## 開發
 
-沒有建置步驟,每個工具是一個資料夾裡的單一 `index.html`。相機掃描需要 https 或 localhost:
+沒有建置步驟。每個工具是一個資料夾裡的 `index.html`,色彩 Design Tokens 和共用元件(按鈕、卡片、輸入框)在 `assets/theme.css`。相機掃描需要 https 或 localhost:
 
 ```sh
 python3 -m http.server 8000

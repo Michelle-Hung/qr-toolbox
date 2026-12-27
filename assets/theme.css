@@ -1,0 +1,68 @@
+/* Slate Blue 品牌主題:Design Tokens 與共用元件。顏色只在 :root 定義。 */
+:root{
+  color-scheme:dark;
+  /* Background & surface */
+  --bg:#171F2B;--surface:#202B39;--elevated:#2B3848;--border:#3A4859;
+  /* Brand & accent */
+  --primary:#8DA9C9;--secondary:#607F9F;--accent:#C5D8EC;--silver:#AEBAC8;
+  /* Primary 的互動狀態,由 Primary 加白或加深而來 */
+  --primary-hover:#A1B9D4;--primary-active:#7896B8;--on-primary:#171F2B;
+  /* Typography */
+  --text:#F1F4F8;--text-2:#BAC5D2;--muted:#8997A8;
+  /* Functional:只用於對應狀態 */
+  --success:#55C99A;--warning:#E9B968;--error:#F07878;--info:#79A9F8;
+  /* QR Code 一律白底黑碼,不跟品牌色 */
+  --qr-paper:#FFFFFF;
+  /* Shape & space */
+  --r-card:16px;--r-input:12px;--r-full:999px;--gap:16px;--gutter:20px;
+  --font:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text-2);font:15px/1.6 var(--font);overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+p,h1,h2{margin:0}
+h1,h2{color:var(--text);font-size:22px;line-height:1.35;font-weight:700}
+h2{font-size:20px}
+h1:focus,h2:focus{outline:0}
+a{color:var(--accent)}
+.wrap{max-width:440px;margin:auto;padding:28px var(--gutter) 32px}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.lead{margin-top:4px}
+.bad{color:var(--error);font-size:14px;font-weight:600}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* 卡片 */
+.card{background:var(--surface);border-radius:var(--r-card)}
+.pad{padding:16px}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 按鈕 */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 20px;border:1px solid transparent;border-radius:var(--r-full);background:var(--primary);color:var(--on-primary);font:600 16px/1.3 var(--font);cursor:pointer;user-select:none;transition:background-color .15s,border-color .15s,color .15s}
+.btn.outline{background:transparent;border-color:var(--secondary);color:var(--text);font-size:15px;min-height:48px}
+.btn:active{background:var(--primary-active)}
+.btn.outline:active{background:var(--elevated);border-color:var(--primary)}
+.btn:disabled{background:var(--elevated);color:var(--muted);cursor:not-allowed}
+.btn.outline:disabled{background:transparent;border-color:var(--border);color:var(--muted)}
+.btn[aria-busy=true]{pointer-events:none;background:var(--primary-active)}
+.btn[aria-busy=true]::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+.btn[aria-busy=true] .icon{display:none}
+.link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:600 14px/1.3 var(--font);cursor:pointer}
+.link:active{color:var(--primary)}
+.link:disabled{color:var(--muted)}
+.link.quiet{color:var(--silver);font-weight:500}
+@media(hover:hover){
+  .btn:hover:not(:disabled,:active){background:var(--primary-hover)}
+  .btn.outline:hover:not(:disabled,:active){background:var(--elevated);border-color:var(--silver)}
+  .link:hover:not(:active){color:var(--text)}
+}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* 輸入框 */
+.field{display:block;color:var(--text-2);font-size:14px;font-weight:600}
+.input{display:block;width:100%;min-height:50px;margin-top:8px;padding:12px 14px;background:var(--elevated);color:var(--text);border:1px solid transparent;border-radius:var(--r-input);font:16px/1.5 var(--font);transition:border-color .15s}
+.input::placeholder,.row input::placeholder{color:var(--silver);opacity:.85}
+.input:focus{outline:0;border-color:var(--accent)}
+.input[aria-invalid=true]{border-color:var(--error)}
+@media(hover:hover){.input:hover:not(:focus,[aria-invalid=true]){border-color:var(--secondary)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.btn[aria-busy=true]::before{animation-duration:2.4s}}
