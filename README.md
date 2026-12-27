@@ -20,7 +20,9 @@
 
 ## 開發
 
-沒有建置步驟。每個工具是一個資料夾裡的 `index.html`,色彩 Design Tokens 和共用元件(按鈕、卡片、輸入框)在 `assets/theme.css`。相機掃描需要 https 或 localhost:
+沒有建置步驟。每個工具是一個資料夾,色彩 Design Tokens 和共用元件(按鈕、卡片、輸入框)在 `assets/theme.css`,第三方程式庫在 `assets/vendor/`。
+
+頁面設有嚴格的 CSP:只能載入同網站的程式和樣式,不能對外連線。所以不要在 HTML 裡寫行內的 `<script>`、`<style>`、`style=""` 或 `onclick=""`,請放到獨立檔案。相機掃描需要 https 或 localhost:
 
 ```sh
 python3 -m http.server 8000
